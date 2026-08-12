@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Anjali ❤️ | Special Surprise</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Outfit:wght@400;600;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Ambient Sparkles & Balloons Container -->
+    <div id="silver-balloons-container" class="balloons-layer"></div>
+    <div id="glitter-particles" class="particles-layer"></div>
+
+    <!-- AUDIO PLAYER -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-love-song-588.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- MUSIC TOGGLE BUTTON -->
+    <button id="music-toggle-btn" class="music-btn" title="Music On/Off">
+        <span class="music-icon">🎵</span>
+        <span class="music-text">Music</span>
+    </button>
+
+    <!-- ==========================================
+         PAGE 1: LOCK SCREEN (PASSCODE: 4485)
+         ========================================== -->
+    <section id="lock-screen" class="page-screen active-screen">
+        <div class="lock-bg-overlay"></div>
+        
+        <!-- Silver Foil LOVE Balloons at top -->
+        <div class="love-balloons-header">
+            <span class="silver-letter">L</span>
+            <span class="silver-letter">O</span>
+            <span class="silver-letter">V</span>
+            <span class="silver-letter">E</span>
+        </div>
+
+        <div class="lock-screen-content">
+            <!-- Left Side: Polaroid Photo Frame with Bow -->
+            <div class="lock-polaroid-wrapper fade-in-left">
+                <div class="polaroid-frame main-polaroid">
+                    <div class="polaroid-ribbon-bow">🎀</div>
+                    <div class="polaroid-img-box">
+                        <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=800&auto=format&fit=crop" alt="Romantic Memory" id="lock-photo-preview">
+                        <input type="file" id="lock-photo-input" accept="image/*" class="hidden-file-input">
+                        <label for="lock-photo-input" class="photo-upload-overlay">
+                            <span>📷 Change Photo</span>
+                        </label>
+                    </div>
+                    <div class="polaroid-caption">Forever & Always ❤️</div>
+                </div>
+            </div>
+
+            <!-- Right Side: Passcode Keypad Section -->
+            <div class="keypad-container fade-in-right">
+                <div class="passcode-header-title">Enter a passcode</div>
+                
+                <!-- Passcode Input Display Boxes (Empty dots, no prefilled 15**) -->
+                <div class="passcode-dots-box" id="passcode-dots">
+                    <div class="dot-cell" data-index="0"></div>
+                    <div class="dot-cell" data-index="1"></div>
+                    <div class="dot-cell" data-index="2"></div>
+                    <div class="dot-cell" data-index="3"></div>
+                </div>
+
+                <!-- 3D Glossy Red Circle Keypad (1 to 9, *, 0, #) -->
+                <div class="keypad-grid">
+                    <button class="key-btn" data-key="1">1<span class="blue-glow-ring"></span></button>
+                    <button class="key-btn" data-key="2">2<span class="blue-glow-ring"></span></button>
+                    <button class="key-btn" data-key="3">3<span class="blue-glow-ring"></span></button>
+                    <button class="key-btn" data-key="4">4<span class="blue-glow-ring"></span></button>
+                    <button class="key-btn" data-key="5">5<span class="blue-glow-ring"></span></button>
+                    <button class="key-btn" data-key="6">6<span class="blue-glow-ring"></span></button>
+                    <button class="key-btn" data-key="7">7<span class="blue-glow-ring"></span></button>
+                    <button class="key-btn" data-key="8">8<span class="blue-glow-ring"></span></button>
+                    <button class="key-btn" data-key="9">9<span class="blue-glow-ring"></span></button>
+                    <button class="key-btn key-special" data-key="*">*<span class="blue-glow-ring"></span></button>
+                    <button class="key-btn" data-key="0">0<span class="blue-glow-ring"></span></button>
+                    <button class="key-btn key-special" data-key="#">#<span class="blue-glow-ring"></span></button>
+                </div>
+                <div class="passcode-hint-text">Hint: 4485</div>
+            </div>
+        </div>
+
+        <!-- Bottom Left Bunny & Bottom Right Teddy Decorations -->
+        <div class="lock-bottom-decorations">
+            <div class="cute-bunny-box">
+                <div class="bunny-wrapper">
+                    <div class="bunny-heart">Love ❤️</div>
+                    <div class="bunny-character">🐰</div>
+                </div>
+            </div>
+            <div class="cute-teddy-box">
+                <div class="teddy-wrapper">
+                    <div class="teddy-rose">🌹</div>
+                    <div class="teddy-character">🧸</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 2: BIRTHDAY CELEBRATION (FLORK + ANJALI)
+         ========================================== -->
+    <section id="birthday-screen" class="page-screen hidden-screen">
+        <div class="celebration-bg"></div>
+
+        <!-- Floating Heart Balloons (Watercolor style) -->
+        <div class="heart-balloons-cluster">
+            <div class="h-balloon hb1">💖</div>
+            <div class="h-balloon hb2">💕</div>
+            <div class="h-balloon hb3">❤️</div>
+            <div class="h-balloon hb4">💗</div>
+        </div>
+
+        <div class="celebration-container">
+            <!-- Animated Title Header -->
+            <div class="birthday-header fade-in-down">
+                <h1 class="birthday-title-text">Happy Birthday!</h1>
+                <h2 class="person-name-text glow-text-anjali" id="anjali-name">Anjali</h2>
+            </div>
+
+            <!-- Main Interactive Birthday Content Grid -->
+            <div class="celebration-content-grid">
+                
+                <!-- Left/Center: Dynamic Live Animated Flork Character -->
+                <div class="flork-character-section fade-in-scale">
+                    <div class="flork-live-container">
+                        <!-- Animated Cake & Candle -->
+                        <div class="cake-wrapper">
+                            <div class="candle-flame-flicker">🔥</div>
+                            <div class="candle-stick"></div>
+                            <div class="cake-body">🍰</div>
+                        </div>
+
+                        <!-- Flork Character SVG Artwork with Live Micro Animations -->
+                        <div class="flork-svg-wrapper">
+                            <svg class="flork-svg" viewBox="0 0 300 320" width="100%" height="100%">
+                                <!-- Cute Party Hat -->
+                                <g class="party-hat-group">
+                                    <path d="M135 70 L155 20 L175 70 Z" fill="#ff6b9d" stroke="#000" stroke-width="3"/>
+                                    <polygon points="155,10 160,20 150,20" fill="#ffd700" class="hat-star-blink"/>
+                                    <path d="M140 55 Q155 60 170 55" stroke="#ffd700" stroke-width="4" fill="none"/>
+                                </g>
+                                <!-- Flork Head & Body -->
+                                <path class="flork-body-path" d="M100 280 C100 130, 110 70, 155 70 C200 70, 210 130, 210 280 Z" fill="#ffffff" stroke="#000000" stroke-width="4.5"/>
+                                <!-- Blinking Eyes -->
+                                <circle class="flork-eye eye-left" cx="138" cy="115" r="5" fill="#000000"/>
+                                <circle class="flork-eye eye-right" cx="172" cy="115" r="5" fill="#000000"/>
+                                <!-- Cute Smile & Blush -->
+                                <path d="M145 128 Q155 138 165 128" stroke="#000000" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                                <ellipse cx="130" cy="125" rx="7" ry="4" fill="#ff99bb" opacity="0.6"/>
+                                <ellipse cx="180" cy="125" rx="7" ry="4" fill="#ff99bb" opacity="0.6"/>
+                                <!-- Arms holding balloon and cake plate -->
+                                <path class="arm-left-balloon" d="M112 170 Q75 180 50 140" stroke="#000000" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                                <path class="arm-right-cake" d="M198 170 Q235 180 250 190" stroke="#000000" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                            </svg>
+                            <!-- Live Swaying Pink Balloon in Hand -->
+                            <div class="swaying-balloon-in-hand">
+                                <div class="pink-balloon-head">🎈</div>
+                                <div class="balloon-string"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: 2 Vacant Polaroid Photo Boxes with Red Crystal Buttons -->
+                <div class="photo-boxes-column fade-in-up">
+                    <div class="photo-boxes-instruction">✨ Add your memories & tap below ✨</div>
+
+                    <div class="two-photo-grid">
+                        
+                        <!-- PHOTO BOX 1 (Polaroid Style) -->
+                        <div class="vacant-photo-card fade-card-1">
+                            <div class="polaroid-frame vacant-polaroid">
+                                <div class="mini-ribbon">🎀</div>
+                                <div class="vacant-img-holder">
+                                    <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=600&auto=format&fit=crop" alt="Memory 1" id="photo-preview-1" class="user-uploaded-img">
+                                    <input type="file" id="upload-photo-1" accept="image/*" class="hidden-file-input">
+                                    <label for="upload-photo-1" class="upload-trigger-btn">
+                                        <span class="camera-icon">📷</span>
+                                        <span class="upload-txt">Photo 1 Badlein</span>
+                                    </label>
+                                </div>
+                                <div class="card-subtitle">Special Moment 💖</div>
+                            </div>
+                            <!-- RED CRYSTAL SHINE BUTTON 1 -->
+                            <button class="red-crystal-btn tap-karo-btn" data-target-msg="1">
+                                <span class="btn-crystal-shine"></span>
+                                <span class="btn-text">TAP KARO 💋</span>
+                            </button>
+                        </div>
+
+                        <!-- PHOTO BOX 2 (Polaroid Style) -->
+                        <div class="vacant-photo-card fade-card-2">
+                            <div class="polaroid-frame vacant-polaroid">
+                                <div class="mini-ribbon">🎀</div>
+                                <div class="vacant-img-holder">
+                                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=600&auto=format&fit=crop" alt="Memory 2" id="photo-preview-2" class="user-uploaded-img">
+                                    <input type="file" id="upload-photo-2" accept="image/*" class="hidden-file-input">
+                                    <label for="upload-photo-2" class="upload-trigger-btn">
+                                        <span class="camera-icon">📷</span>
+                                        <span class="upload-txt">Photo 2 Badlein</span>
+                                    </label>
+                                </div>
+                                <div class="card-subtitle">Sweet Smile 💕</div>
+                            </div>
+                            <!-- RED CRYSTAL SHINE BUTTON 2 -->
+                            <button class="red-crystal-btn tap-karo-btn" data-target-msg="2">
+                                <span class="btn-crystal-shine"></span>
+                                <span class="btn-text">TAP KARO 💋</span>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 3 / MODAL: FINAL SURPRISE & LOVE MESSAGE
+         ========================================== -->
+    <section id="surprise-modal" class="modal-overlay hidden-modal">
+        <div class="modal-card red-crystal-card">
+            <button class="close-modal-btn" id="close-modal">✕</button>
+            <div class="modal-header-decor">
+                <span class="heart-crown">👑 ❤️ 👑</span>
+                <h2>Happy Birthday Dearest Anjali! 🎉</h2>
+            </div>
+            <div class="modal-body-content">
+                <div class="love-letter-paper">
+                    <p class="letter-greeting">Dear Anjali 💖,</p>
+                    <p class="letter-paragraph">
+                        Aapke is khas din par, bhagwan se bas yahi dua hai ki aapki zindagi hamesha muskurahat, khushiyon aur dher saare pyaar se bhari rahe! 🌹✨
+                    </p>
+                    <p class="letter-paragraph">
+                        Aap hamesha aise hi chamakti raho aur har din ek naye sapne ko poora karo! Wish you the happiest, most magical birthday ever! 🎂🎁🎈
+                    </p>
+                    <div class="kiss-signatures">
+                        <span class="kiss-emoji-big">💋 💋 💋</span>
+                        <span class="signature-text">Lots of Love & Kisses ❤️</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer-action">
+                <button class="red-crystal-btn pulse-glow" id="replay-confetti-btn">
+                    <span class="btn-crystal-shine"></span>
+                    <span class="btn-text">Celebration Phir Se Karo 🎊</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Canvas for Confetti Fireworks -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>

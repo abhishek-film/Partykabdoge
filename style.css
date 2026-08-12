@@ -1,0 +1,890 @@
+/* ==========================================================================
+   HAPPY BIRTHDAY ANJALI - PREMIUM ROMANTIC CSS DESIGN SYSTEM
+   ========================================================================== */
+
+/* --- CSS VARIABLES & TOKENS --- */
+:root {
+    --bg-dark-ruby: #4a030d;
+    --bg-red-gradient: linear-gradient(135deg, #7a0016 0%, #d90429 50%, #40000c 100%);
+    --bg-silver-gradient: linear-gradient(135deg, #e6e6e6 0%, #ffffff 50%, #b3b3b3 100%);
+    --red-crystal: linear-gradient(135deg, #ff1e4b 0%, #b80027 40%, #e60039 70%, #ff6b8b 100%);
+    --red-crystal-glow: rgba(255, 30, 75, 0.6);
+    --blue-neon-glow: #00e5ff;
+    --blue-ring-border: #00b0ff;
+    --polaroid-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+    --font-heading: 'Outfit', sans-serif;
+    --font-script: 'Great Vibes', 'Dancing Script', cursive;
+    --font-body: 'Poppins', sans-serif;
+}
+
+/* --- RESET & GENERAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    font-family: var(--font-body);
+    background: #2b0008;
+    color: #ffffff;
+}
+
+/* --- AMBIENT BALLOONS & GLITTER LAYER --- */
+.balloons-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+/* 10 Floating Silver Crystal Metallic Balloons */
+.silver-balloon {
+    position: absolute;
+    bottom: -120px;
+    width: 50px;
+    height: 65px;
+    background: radial-gradient(circle at 35% 25%, #ffffff 0%, #d4d4d4 35%, #8a8a8a 70%, #4a4a4a 100%);
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    box-shadow: inset -4px -4px 10px rgba(0,0,0,0.4), inset 5px 5px 12px rgba(255,255,255,0.9), 0 8px 20px rgba(0,0,0,0.3);
+    animation: floatUp 12s infinite ease-in-out;
+}
+.silver-balloon::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 10px solid #a3a3a3;
+}
+.silver-balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1.5px;
+    height: 28px;
+    background: rgba(255,255,255,0.6);
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.9;
+    }
+    50% {
+        transform: translateY(-50vh) rotate(8deg);
+    }
+    100% {
+        transform: translateY(-115vh) rotate(-8deg);
+        opacity: 0;
+    }
+}
+
+/* --- MUSIC TOGGLE BUTTON --- */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    padding: 8px 16px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+.music-btn:hover {
+    background: rgba(255, 30, 75, 0.7);
+    border-color: #ff6b8b;
+    transform: scale(1.05);
+}
+
+/* --- SCREEN TRANSITIONS --- */
+.page-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100vh;
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10;
+}
+.active-screen {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+.hidden-screen {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.95);
+    display: none;
+}
+
+/* ==========================================================================
+   PAGE 1: LOCK SCREEN STYLING (IMAGE 1 BASED)
+   ========================================================================== */
+#lock-screen {
+    background: var(--bg-red-gradient);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 15px;
+}
+.lock-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+}
+
+/* Silver Foil LOVE Balloons at top */
+.love-balloons-header {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    z-index: 12;
+}
+.silver-letter {
+    font-family: var(--font-heading);
+    font-size: 42px;
+    font-weight: 900;
+    background: linear-gradient(180deg, #ffffff 0%, #e2e2e2 40%, #8c8c8c 70%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6));
+    animation: balloonSway 4s infinite ease-in-out alternate;
+    display: inline-block;
+    padding: 0 4px;
+}
+.silver-letter:nth-child(2) { animation-delay: 0.5s; }
+.silver-letter:nth-child(3) { animation-delay: 1s; }
+.silver-letter:nth-child(4) { animation-delay: 1.5s; }
+
+@keyframes balloonSway {
+    0% { transform: translateY(0) rotate(-3deg); }
+    100% { transform: translateY(-8px) rotate(3deg); }
+}
+
+/* Main Layout Grid */
+.lock-screen-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1000px;
+    width: 100%;
+    z-index: 12;
+}
+
+/* Left Polaroid Frame */
+.polaroid-frame {
+    background: #ffffff;
+    padding: 14px 14px 24px 14px;
+    border-radius: 6px;
+    box-shadow: var(--polaroid-shadow);
+    transform: rotate(-3deg);
+    position: relative;
+    transition: transform 0.4s ease;
+}
+.polaroid-frame:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+.polaroid-ribbon-bow {
+    position: absolute;
+    top: -20px;
+    right: 20px;
+    font-size: 38px;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+    z-index: 5;
+}
+.polaroid-img-box {
+    width: 250px;
+    height: 280px;
+    overflow: hidden;
+    border-radius: 4px;
+    position: relative;
+    background: #111;
+}
+.polaroid-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.photo-upload-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+}
+.polaroid-img-box:hover .photo-upload-overlay {
+    opacity: 1;
+}
+.hidden-file-input { display: none; }
+.polaroid-caption {
+    color: #333;
+    font-family: var(--font-script);
+    font-size: 26px;
+    text-align: center;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* Keypad Section */
+.keypad-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(12px);
+    padding: 25px 30px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+.passcode-header-title {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    color: #ffebf0;
+}
+
+/* Passcode Display Dots (Empty initial, no 15**) */
+.passcode-dots-box {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+.dot-cell {
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+.dot-cell.filled {
+    background: #ff1e4b;
+    border-color: #ffffff;
+    box-shadow: 0 0 15px #ff1e4b, inset 0 0 10px #ffffff;
+}
+.dot-cell.filled::after {
+    content: '❤';
+    font-size: 18px;
+    color: #fff;
+}
+.passcode-dots-box.error-shake {
+    animation: shakeVibrate 0.4s ease-in-out;
+}
+.dot-cell.error-dot {
+    background: #ff0000 !important;
+    border-color: #ffc1c1 !important;
+    box-shadow: 0 0 20px #ff0000 !important;
+}
+
+@keyframes shakeVibrate {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-12px); }
+    40% { transform: translateX(12px); }
+    60% { transform: translateX(-8px); }
+    80% { transform: translateX(8px); }
+}
+
+/* Keypad Grid 3D Red Buttons */
+.keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+.key-btn {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: none;
+    outline: none;
+    background: radial-gradient(circle at 35% 30%, #ff5277 0%, #d90429 60%, #800016 100%);
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.5), inset 0 3px 6px rgba(255,255,255,0.6), inset 0 -4px 6px rgba(0,0,0,0.4);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.key-btn:active {
+    transform: translateY(3px) scale(0.95);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,255,255,0.4);
+}
+
+/* BLUE LIGHT RING ANIMATION ON TAP (User prompt requirement) */
+.blue-glow-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 3px solid var(--blue-ring-border);
+    box-shadow: 0 0 20px var(--blue-neon-glow), inset 0 0 15px var(--blue-neon-glow);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.1s ease, transform 0.3s ease;
+    transform: scale(0.8);
+}
+.key-btn.blue-blink .blue-glow-ring {
+    animation: blueBlinkPulse 0.4s ease-out forwards;
+}
+
+@keyframes blueBlinkPulse {
+    0% {
+        opacity: 1;
+        transform: scale(0.9);
+        border-color: #00ffff;
+        box-shadow: 0 0 25px #00ffff, inset 0 0 20px #00ffff;
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+        box-shadow: 0 0 35px #00b0ff, inset 0 0 25px #00b0ff;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.3);
+    }
+}
+
+.passcode-hint-text {
+    margin-top: 15px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 1px;
+}
+
+/* Bottom Decorations */
+.lock-bottom-decorations {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 900px;
+    z-index: 12;
+    padding: 0 10px;
+}
+.cute-bunny-box, .cute-teddy-box {
+    font-size: 55px;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,0.5));
+    animation: bounceGentle 3s infinite ease-in-out alternate;
+}
+.cute-teddy-box { animation-delay: 1.5s; }
+
+@keyframes bounceGentle {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+}
+.bunny-wrapper, .teddy-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.bunny-heart, .teddy-rose {
+    font-size: 16px;
+    background: #ffffff;
+    color: #ff1e4b;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    margin-bottom: -10px;
+    z-index: 2;
+}
+
+/* ==========================================================================
+   PAGE 2: BIRTHDAY CELEBRATION (ANJALI + FLORK)
+   ========================================================================== */
+#birthday-screen {
+    background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 50%, #ffb3c1 100%);
+    color: #2b2b2b;
+    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.heart-balloons-cluster {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    display: flex;
+    gap: 8px;
+    z-index: 5;
+}
+.h-balloon {
+    font-size: 36px;
+    animation: floatHeart 4s infinite ease-in-out alternate;
+    filter: drop-shadow(0 4px 8px rgba(255,105,180,0.4));
+}
+.hb2 { animation-delay: 0.8s; }
+.hb3 { animation-delay: 1.6s; }
+.hb4 { animation-delay: 2.4s; }
+
+@keyframes floatHeart {
+    0% { transform: translateY(0) rotate(-5deg); }
+    100% { transform: translateY(-15px) rotate(5deg); }
+}
+
+.birthday-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+.birthday-title-text {
+    font-family: var(--font-script);
+    font-size: 52px;
+    color: #d90429;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Dynamic Fade-in Style Font "Anjali" (User Requirement) */
+.glow-text-anjali {
+    font-family: var(--font-script);
+    font-size: 75px;
+    background: linear-gradient(45deg, #ff0055, #ff5277, #d90429);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 5px 15px rgba(255, 0, 85, 0.4));
+    animation: fadeInAnjali 2.5s ease-out forwards;
+    letter-spacing: 2px;
+}
+
+@keyframes fadeInAnjali {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+        filter: blur(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: drop-shadow(0 5px 15px rgba(255, 0, 85, 0.4));
+    }
+}
+
+.celebration-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 30px;
+    max-width: 1050px;
+    width: 100%;
+    align-items: center;
+}
+
+/* Flork Character Live Animations */
+.flork-character-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.flork-live-container {
+    position: relative;
+    width: 280px;
+    height: 320px;
+}
+.flork-svg-wrapper {
+    width: 100%;
+    height: 100%;
+    animation: florkSway 3.5s infinite ease-in-out alternate;
+}
+@keyframes florkSway {
+    0% { transform: rotate(-2deg); }
+    100% { transform: rotate(2deg); }
+}
+
+.flork-eye {
+    animation: eyeBlink 4s infinite;
+    transform-origin: center;
+}
+@keyframes eyeBlink {
+    0%, 95%, 100% { transform: scaleY(1); }
+    97% { transform: scaleY(0.1); }
+}
+
+.hat-star-blink {
+    animation: starPulse 1.5s infinite alternate;
+}
+@keyframes starPulse {
+    0% { fill: #ffd700; transform: scale(1); }
+    100% { fill: #ffffff; transform: scale(1.3); }
+}
+
+.cake-wrapper {
+    position: absolute;
+    bottom: 55px;
+    right: 5px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.candle-flame-flicker {
+    font-size: 22px;
+    animation: flameFlicker 0.4s infinite alternate ease-in-out;
+    transform-origin: bottom center;
+    filter: drop-shadow(0 0 8px #ffaa00);
+}
+@keyframes flameFlicker {
+    0% { transform: scale(1) rotate(-3deg); opacity: 0.9; }
+    100% { transform: scale(1.2) rotate(3deg); opacity: 1; }
+}
+.candle-stick {
+    width: 6px;
+    height: 16px;
+    background: #ff5277;
+    border-radius: 3px;
+}
+.cake-body { font-size: 45px; margin-top: -5px; }
+
+.swaying-balloon-in-hand {
+    position: absolute;
+    top: 30px;
+    left: -10px;
+    animation: balloonWiggle 2.5s infinite ease-in-out alternate;
+}
+.pink-balloon-head {
+    font-size: 55px;
+    filter: drop-shadow(0 6px 12px rgba(255,105,180,0.5));
+}
+.balloon-string {
+    width: 2px;
+    height: 60px;
+    background: #444;
+    margin-left: 26px;
+    margin-top: -15px;
+}
+@keyframes balloonWiggle {
+    0% { transform: rotate(-8deg); }
+    100% { transform: rotate(8deg); }
+}
+
+/* 2 Vacant Photo Boxes (Polaroid Style) */
+.photo-boxes-instruction {
+    font-size: 16px;
+    font-weight: 600;
+    color: #800016;
+    text-align: center;
+    margin-bottom: 15px;
+}
+.two-photo-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+.vacant-photo-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeInUpCard 1.2s ease-out forwards;
+}
+.fade-card-1 { animation-delay: 0.4s; }
+.fade-card-2 { animation-delay: 0.8s; }
+
+@keyframes fadeInUpCard {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.vacant-polaroid {
+    width: 190px;
+    padding: 10px 10px 16px 10px;
+    transform: rotate(0deg);
+}
+.mini-ribbon {
+    position: absolute;
+    top: -12px;
+    right: 10px;
+    font-size: 24px;
+}
+.vacant-img-holder {
+    width: 170px;
+    height: 180px;
+    background: #f8f9fa;
+    border: 2px dashed #ff85a1;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+.user-uploaded-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.upload-trigger-btn {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    gap: 4px;
+}
+.vacant-img-holder:hover .upload-trigger-btn {
+    opacity: 1;
+}
+
+.card-subtitle {
+    font-family: var(--font-script);
+    color: #333;
+    font-size: 20px;
+    text-align: center;
+    margin-top: 6px;
+}
+
+/* RED CRYSTAL SHINE BUTTONS (User Requirement: TAP KARO 💋) */
+.red-crystal-btn {
+    width: 100%;
+    max-width: 190px;
+    padding: 12px 18px;
+    border: 1.5px solid #ff99ac;
+    border-radius: 25px;
+    background: var(--red-crystal);
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(226, 0, 50, 0.4), inset 0 2px 5px rgba(255, 255, 255, 0.7);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Crystal Light Reflection Shimmer Animation */
+.btn-crystal-shine {
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 40px;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.6);
+    transform: rotate(30deg);
+    animation: crystalShine 3s infinite ease-in-out;
+}
+
+@keyframes crystalShine {
+    0% { left: -60%; }
+    40%, 100% { left: 140%; }
+}
+
+.red-crystal-btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 28px rgba(226, 0, 50, 0.6), inset 0 3px 8px rgba(255, 255, 255, 0.9);
+}
+.red-crystal-btn:active {
+    transform: translateY(1px) scale(0.98);
+}
+.pulse-glow {
+    animation: pulseButtonGlow 2s infinite alternate;
+}
+@keyframes pulseButtonGlow {
+    0% { box-shadow: 0 0 15px rgba(255,30,75,0.5); }
+    100% { box-shadow: 0 0 30px rgba(255,30,75,0.9); }
+}
+
+/* ==========================================================================
+   PAGE 3 / MODAL: SPECIAL WISH SURPRISE CARD
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+.hidden-modal {
+    opacity: 0;
+    pointer-events: none;
+    display: none;
+}
+
+.modal-card {
+    background: linear-gradient(135deg, #ffffff 0%, #fff0f3 100%);
+    width: 100%;
+    max-width: 520px;
+    border-radius: 24px;
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5), inset 0 0 0 3px #ffccd5;
+    animation: popUpModal 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes popUpModal {
+    0% { transform: scale(0.7) translateY(40px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #ffccd5;
+    color: #b80027;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.close-modal-btn:hover {
+    background: #b80027;
+    color: #fff;
+}
+
+.modal-header-decor {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.heart-crown { font-size: 24px; display: block; margin-bottom: 5px; }
+.modal-header-decor h2 {
+    font-family: var(--font-heading);
+    color: #b80027;
+    font-size: 24px;
+}
+
+.love-letter-paper {
+    background: #fff;
+    border: 1px solid #ffccd5;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 6px 15px rgba(255, 153, 172, 0.2);
+}
+.letter-greeting {
+    font-family: var(--font-script);
+    font-size: 32px;
+    color: #d90429;
+    margin-bottom: 12px;
+}
+.letter-paragraph {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #4a4a4a;
+    margin-bottom: 12px;
+}
+.kiss-signatures {
+    text-align: center;
+    margin-top: 15px;
+    border-top: 1px dashed #ffccd5;
+    padding-top: 12px;
+}
+.kiss-emoji-big { font-size: 26px; display: block; margin-bottom: 4px; }
+.signature-text {
+    font-family: var(--font-script);
+    font-size: 24px;
+    color: #d90429;
+}
+
+.modal-footer-action {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Confetti Canvas */
+#confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+@media (max-width: 820px) {
+    .celebration-content-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .two-photo-grid {
+        flex-wrap: wrap;
+    }
+    .glow-text-anjali {
+        font-size: 58px;
+    }
+    .silver-letter {
+        font-size: 32px;
+    }
+    .key-btn {
+        width: 58px;
+        height: 58px;
+        font-size: 22px;
+    }
+    .dot-cell {
+        width: 38px;
+        height: 38px;
+    }
+}
